@@ -1,0 +1,8 @@
+teste,destino,caminho,valor,unidade,observacao
+tracert,primeiro salto após o roteador,internet,100.70.0.1,-,faixa 100.64.0.0/10 (CGNAT)
+latencia_icmp_mediana,4 nós,lan,<1,ms,30 pacotes por nó
+latencia_icmp_mediana,4 nós,tailscale,1-2,ms,30 pacotes por nó; picos de até 99 ms
+vazao_scp_mediana,servidor,lan,835,Mbit/s,arquivo de 300 MB; 2 rodadas
+vazao_scp_mediana,servidor,tailscale,305,Mbit/s,arquivo de 300 MB; 2 rodadas
+tempo_resposta_http_mediana,página de teste,lan,3.1,ms,20 requisições (curl)
+tempo_resposta_http_mediana,página de teste,cloudflare quick tunnel,149.1,ms,20 requisições (curl)

@@ -1,0 +1,24 @@
+// Política de acesso aplicada no estudo de caso (nomes e endereços substituídos por exemplos).
+{
+	"hosts": {
+		"estacao":     "100.64.0.10", // computador do administrador
+		"celular":     "100.64.0.11",
+		"hipervisor":  "100.64.0.20",
+		"conteiner_a": "100.64.0.21",
+		"conteiner_b": "100.64.0.22", // nó compartilhado com um usuário convidado
+	},
+
+	"grants": [
+		// Dispositivos pessoais acessam todos os servidores.
+		{"src": ["estacao", "celular"], "dst": ["*"], "ip": ["*"]},
+
+		// Usuários convidados (compartilhamento de nós) alcançam apenas os nós compartilhados.
+		{"src": ["autogroup:shared"], "dst": ["conteiner_b"], "ip": ["*"]},
+	],
+
+	// Testes executados a cada salvamento da política.
+	"tests": [
+		{"src": "estacao", "accept": ["hipervisor:443", "conteiner_a:443"]},
+		{"src": "conteiner_b", "deny": ["hipervisor:443", "conteiner_a:443"]},
+	],
+}
