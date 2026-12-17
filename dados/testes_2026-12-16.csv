@@ -55,3 +55,5 @@ acl,conteiner_b->hipervisor (painel web),tailnet,-,bloqueado,-
 acl,conteiner_c->conteiner_b (painel web),tailnet,-,bloqueado,-
 acl,conteiner_c->conteiner_b (painel web),lan,-,HTTP 302,-
 acl,estação->hipervisor / conteiner_a / conteiner_b / conteiner_c (painéis web),tailnet,-,200/200/302/200,-
+latencia_rede_movel_4g,hipervisor,tailscale via DERP sao (sem conexão direta),50 pings,min 131 / mediana 165 / p95 189 / max 549 / perda 4%,ms
+vazao_tcp_rede_movel_4g,hipervisor,tailscale via DERP sao (sem conexão direta),1-3,4.2/5.0/3.6,Mbit/s
